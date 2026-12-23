@@ -1,7 +1,7 @@
 /* =====================================================================
    Brand tokens. Change these and the whole site follows.
    Violet is sampled from Kueyoung's photoluminescence photo, the time colors
-   from the droplet track. Red is chosen to match the glowing name.
+   from the droplet track. Red is the light that comes back out.
    Rule: violet is energy going in, red is energy coming out.
    Red is only used on things that are excited: hover, focus, active, emission.
    ===================================================================== */
@@ -9,7 +9,7 @@
     --pump: #260e9f;          /* violet room light in the lab photo */
     --pump-deep: #160546;
     --night: #0a0326;
-    --emission: #ff2626;      /* the glowing name; keep it as #rrggbb, the animations read it too */
+    --emission: #ff2626;      /* keep it as #rrggbb, the animations read it too */
     --ground: #dcdcdf;        /* bright-field microscope background */
     --ground-deep: #cbcbd0;
     --ink: #150a33;
@@ -64,14 +64,12 @@ h2 { font: 750 clamp(2.4rem, 5.4vw, 4.6rem)/1 var(--display); font-stretch: 125%
 .bar.on-red nav a::after { background: var(--night); }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: calc(var(--bar) + 2vh) var(--gutter) clamp(20px, 3.5vh, 40px); background: linear-gradient(var(--pump), var(--pump-deep)); color: var(--paper); overflow: hidden; isolation: isolate; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--bar) + 2vh) var(--gutter) clamp(20px, 3.5vh, 40px); background: linear-gradient(var(--pump), var(--pump-deep)); color: var(--paper); overflow: hidden; isolation: isolate; }
 .hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -1; opacity: 0; transition: opacity .5s; }
 .hero.live { cursor: grabbing; }
 .hero.live .hero-gl { opacity: 1; }
-.hero-name { flex: 1; display: flex; flex-direction: column; justify-content: center; font: 800 min(10.6vw, 22svh)/.94 var(--display); font-stretch: 125%; margin-left: -.045em; color: var(--emission); }
-.hero-name span { display: block; width: max-content; }
-.hero.live .hero-name { color: transparent; }
-.hero.live .hero-name ::selection { color: var(--night); }
+/* the top bar already shows the name; phones, where the bar says KK, show it here */
+.hero-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mission { font: 650 clamp(1.4rem, 2.35vw, 2.15rem)/1.15 var(--display); font-stretch: 112%; max-width: 33em; text-wrap: balance; }
 .role { margin-top: 12px; max-width: 32em; line-height: 1.45; color: #d9d2f7; }
 
@@ -226,7 +224,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 }
 @media (max-width: 860px) {
     body { font-size: 17px; }
-    .hero-name { font-size: min(12.4vw, 18svh); justify-content: flex-start; padding-top: 6vh; }
     .about-grid { grid-template-columns: minmax(0, 1fr); }
     .portrait { position: static; max-width: 460px; max-height: none; }
     .paper { grid-template-columns: minmax(0, 1fr); }
@@ -246,6 +243,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
     .bar-name { min-width: 28px; }
     .bar-name .full { display: none; }
     .bar-name .short { display: inline; }
+    .hero-name { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 14px; font: 650 1.1rem/1.2 var(--display); }
     .bar nav { gap: 14px; }
     .bar nav a { min-width: 24px; }
     .seg { gap: 6px; }

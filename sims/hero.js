@@ -6,11 +6,10 @@
 (() => {
     const hero = document.getElementById('top');
     const cv = document.getElementById('hero-gl');
-    const name = document.getElementById('hero-name');
     const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     const TILT = -0.3;
 
-    let W = 0, H = 0, dpr = 1, foot = 0, reach = 280, size = 120, live = false, hub, U, texName, texBar;
+    let W = 0, H = 0, dpr = 1, foot = 0, reach = 280, size = 120, live = false, hub, U, texBar;
     const magnet = { x: 0, y: 0 }, goal = { x: 0, y: 0, moved: false };
     let fresh = true; // something changed since the last drawing
 
@@ -23,39 +22,10 @@
         const box = hero.getBoundingClientRect();
         foot = hero.querySelector('.hero-foot').getBoundingClientRect().top - box.top;
         if (goal.moved) hold(goal.x, goal.y);
-        else { // rest in the open space: beside the name, or below it on narrow screens
-            const [first, last] = [...name.children].map((s) => s.getBoundingClientRect()), wide = w > 860;
-            magnet.x = goal.x = wide ? (first.right - box.left + w) / 2 : w * 0.6;
-            magnet.y = goal.y = wide ? (last.top + last.bottom) / 2 - box.top : (last.bottom - box.top + foot) / 2;
-        }
-        if (live) picture(box);
-    }
-
-    // Copy the real <h1> into a picture so the letters can glow: red holds the
-    // letters, green a tight blur (their hot cores), blue a wide one (the bloom).
-    function picture(box) {
+        else { magnet.x = goal.x = w * (w > 860 ? 0.64 : 0.56); magnet.y = goal.y = (84 + foot) / 2; } // rest in the open field
+        if (!live) return;
         dpr = Math.min(W > 1000 ? 1.5 : 2, devicePixelRatio || 1);
-        const m = document.createElement('canvas'); m.width = Math.round(W * dpr); m.height = Math.round(H * dpr);
-        const c = m.getContext('2d'), st = getComputedStyle(name);
-        c.fillStyle = '#000'; c.fillRect(0, 0, m.width, m.height); c.globalCompositeOperation = 'lighter';
-        const em = parseFloat(st.fontSize) * dpr, away = m.width * 2;
-        c.font = `${st.fontWeight} expanded ${st.fontSize} "Mona Sans", "Helvetica Neue", Arial, sans-serif`;
-        for (const span of name.children) {
-            const r = span.getBoundingClientRect(), f = c.measureText(span.textContent);
-            const base = r.top - box.top + (r.height - f.fontBoundingBoxAscent - f.fontBoundingBoxDescent) / 2 + f.fontBoundingBoxAscent;
-            const put = (color, dx) => {
-                c.save(); c.fillStyle = color; c.translate((r.left - box.left) * dpr - dx, base * dpr); c.scale(dpr * r.width / f.width, dpr);
-                c.fillText(span.textContent, 0, 0); c.restore();
-            };
-            put('#f00', 0);
-            // a blurred copy is the shadow of letters drawn far off to the left
-            c.shadowOffsetX = away;
-            for (const [color, blur] of [['#0f0', 0.13], ['#00f', 0.62]]) { c.shadowColor = color; c.shadowBlur = em * blur; put(color, away); }
-            c.shadowColor = 'transparent'; c.shadowBlur = c.shadowOffsetX = 0;
-        }
-        cv.width = m.width; cv.height = m.height; gl.viewport(0, 0, cv.width, cv.height);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texName);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, m);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
     }
 
     function bar() {
@@ -90,7 +60,7 @@
     // ---------- drawing ----------
     const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     const FRAG = `precision highp float;
-    uniform vec2 uSize; uniform vec3 uRed; uniform vec4 uMag; uniform float uDpr, uFoot, uReach, uBarSize, uCell; uniform sampler2D uName, uBar;
+    uniform vec2 uSize; uniform vec4 uMag; uniform float uDpr, uFoot, uReach, uBarSize, uCell; uniform sampler2D uBar;
     const vec3 PUMP = vec3(.149, .055, .624), DEEP = vec3(.086, .020, .275);
     // keeps the picture quiet behind the small text
     float calm(vec2 p) { return smoothstep(30., 96., p.y) * (1. - smoothstep(uFoot - 70., uFoot - 6., p.y)) * .9 + .1; }
@@ -121,14 +91,9 @@
             }
         }
         own = smoothstep(.08, .86, own);
-        vec3 word = texture2D(uName, p / uSize).rgb;
-        float power = mix(.42, 1., smoothstep(.1, .8, lit)), quiet = 1. - .85 * smoothstep(.04, .4, word.g);
-        vec3 bg = mix(PUMP, DEEP, smoothstep(.1, 1.05, p.y / uSize.y)) * mix(.42, .88, lit) + vec3(1., .16, .13) * halo * .26 * k * quiet;
-        bg = mix(bg, mix(vec3(.27, .20, .50), vec3(1., .62, .54), own), arrow * mix(.9, 1., own) * k * quiet);
-        bg += vec3(1., .05, .08) * (word.g * .16 + word.b * .82) * power;
-        // letters: saturated red at the edges, hotter toward the middle of each stroke
-        vec3 ink = mix(uRed, vec3(1., .37, .31), smoothstep(.55, 1., word.g) * smoothstep(.5, 1., power)) * mix(.58, 1., power);
-        vec3 c3 = mix(bg, ink, word.r) + (hash(gl_FragCoord.xy) - .5) / 255.;
+        vec3 c3 = mix(PUMP, DEEP, smoothstep(.1, 1.05, p.y / uSize.y)) * mix(.42, .88, lit) + vec3(1., .16, .13) * halo * .30 * k;
+        c3 = mix(c3, mix(vec3(.27, .20, .50), vec3(1., .62, .54), own), arrow * mix(.9, 1., own) * k);
+        c3 += (hash(gl_FragCoord.xy) - .5) / 255.;
 
         vec2 r = p - uMag.xy; r = vec2(dot(r, uMag.zw), dot(r, vec2(-uMag.w, uMag.z))) / (uBarSize * vec2(1., .375)) + .5;
         if (r.x > 0. && r.x < 1. && r.y > 0. && r.y < 1.) { vec4 bar = texture2D(uBar, r); c3 = mix(c3, bar.rgb, bar.a); }
@@ -153,15 +118,15 @@
             for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
             return tx;
         };
-        texBar = texture(); texName = texture(); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-        gl.uniform1i(U.uBar, 0); gl.uniform1i(U.uName, 1);
+        texBar = texture();
+        gl.uniform1i(U.uBar, 0);
         return true;
     }
 
     function draw() {
         if (!live || !fresh) return; // the last picture stays on screen, so a still hero costs nothing
         fresh = false;
-        gl.uniform2f(U.uSize, W, H); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uFoot, foot); gl.uniform3fv(U.uRed, Stage.rgb.map((v) => v / 255));
+        gl.uniform2f(U.uSize, W, H); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uFoot, foot);
         gl.uniform4f(U.uMag, magnet.x, magnet.y, Math.cos(TILT), Math.sin(TILT));
         gl.uniform1f(U.uReach, reach); gl.uniform1f(U.uBarSize, size); gl.uniform1f(U.uCell, W < 600 ? 31 : W < 1100 ? 40 : 48);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -170,7 +135,7 @@
     // ---------- start ----------
     function start() {
         live = initGL();
-        if (!live) return; // the name stays as plain text on the violet background
+        if (!live) return; // the plain violet background stays
         bar(); layout(true);
         hub = Stage.add(hero, { step, draw });
         hero.classList.add('live');
@@ -180,6 +145,5 @@
         new ResizeObserver(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(() => again()); }).observe(hero);
         cv.addEventListener('webglcontextlost', () => { live = false; hero.classList.remove('live'); });
     }
-    const fonts = document.fonts?.load ? document.fonts.load('800 100px "Mona Sans"').catch(() => {}) : Promise.resolve();
-    Promise.race([fonts, new Promise((r) => setTimeout(r, 2500))]).then(start);
+    start();
 })();

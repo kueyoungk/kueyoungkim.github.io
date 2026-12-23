@@ -78,7 +78,7 @@ window.Stage = (() => {
     function gauss() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random()); }
 
     return {
-        add, canvas, time, red, rgb, gauss, reduced,
+        add, canvas, time, red, gauss, reduced,
         get paused() { return paused; },
         setPaused(p) { paused = p; for (const it of items.values()) it.dirty = true; kick(); },
         font: (px, w = 600) => `${w} ${px}px "Mona Sans", "Helvetica Neue", Arial, sans-serif`
