@@ -20,7 +20,7 @@
         W = w; H = h; fresh = true;
         const box = hero.getBoundingClientRect();
         foot = hero.querySelector('.hero-foot').getBoundingClientRect().top - box.top;
-        magnet.x = w * (w > 860 ? 0.64 : 0.5); magnet.y = (84 + foot) / 2; // in the open space above the text
+        magnet.x = w / 2; magnet.y = (84 + foot) / 2; // in the open space above the text
         rod = Math.max(30, Math.min(120, w * 0.075 + 18, (foot - 84) * 0.36)); // half its length
         if (!live) return;
         dpr = Math.min(W > 1000 ? 1.5 : 2, devicePixelRatio || 1);
