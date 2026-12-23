@@ -128,9 +128,15 @@ details[open] summary::before, summary:hover::before { background: var(--emissio
 details p { padding-top: 4px; }
 .dark-field .links a { background: var(--paper); color: var(--ink); }
 .dark-field .links a:hover { background: var(--emission); color: var(--night); }
-.links { margin-top: .4em; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-top: .4em; }
 .links a, .cv-link a { display: inline-block; font: 600 1rem/1 var(--display); padding: 15px 22px; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; transition: background-color .2s, color .2s; }
 .links a:hover, .cv-link a:hover { background: var(--emission); color: var(--night); }
+/* a paper's summary animation: opened by the button beside its link */
+.links button { font: 600 1rem/1 var(--display); padding: 13px 20px; border: 2px solid currentColor; border-radius: 99px; background: none; color: inherit; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+@media (hover: hover) { .links button:hover { background: var(--emission); border-color: var(--emission); color: var(--night); } }
+@media (max-width: 560px) { .links a { padding-inline: 16px; } .links button { padding-inline: 14px; } } /* side by side on a small phone */
+.film { grid-column: 1 / -1; justify-self: center; width: min(100%, 640px, 80svh); scroll-margin-top: var(--bar); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #f5f7fb; }
 .key { padding-block: 40px 56px; font-size: 1rem; color: var(--ink-soft); }
 
 /* interactive figures share one round field of view */

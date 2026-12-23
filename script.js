@@ -8,6 +8,26 @@
     const label = () => { const s = Stage.paused ? 'Play motion' : 'Pause motion'; motion.setAttribute('aria-label', s); motion.title = s; motion.classList.toggle('is-paused', Stage.paused); };
     motion.addEventListener('click', () => { Stage.setPaused(!Stage.paused); label(); }); label();
 
+    /* ---------- summary animation: shown and played only from its button ---------- */
+    for (const film of $$('.film')) {
+        const video = $('video', film), open = $(`[aria-controls="${film.id}"]`);
+        let seen = false;
+        open.addEventListener('click', () => {
+            film.hidden = !film.hidden; seen = false;
+            open.textContent = film.hidden ? 'Watch summary' : 'Hide summary';
+            if (film.hidden) return video.pause();
+            video.play().catch(() => {}); // its own controls are there if the browser refuses
+            const b = film.getBoundingClientRect();
+            if (b.top < bar.offsetHeight || b.bottom > innerHeight) film.scrollIntoView({ block: 'center', behavior: Stage.reduced ? 'instant' : 'smooth' });
+        });
+        motion.addEventListener('click', () => { if (Stage.paused) video.pause(); });
+        // its music should not play on once the visitor has scrolled away or switched to the list
+        new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) seen = true;
+            else if (seen && document.pictureInPictureElement !== video) video.pause();
+        }).observe(video);
+    }
+
     /* ---------- publications: interactive figures or a short list ---------- */
     {
         const view = $('#pub-view'), views = { figures: $('#figures'), list: $('#pub-list') };

@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
 
     <!-- Cache-busting: bump v= on each deploy -->
-    <link rel="stylesheet" href="style.css?v=2026122336" />
+    <link rel="stylesheet" href="style.css?v=2026122340" />
 
     <script type="application/ld+json">
     {
@@ -128,7 +128,11 @@
                                 <summary>Abstract</summary>
                                 <p>Luminescent molecular trityl radicals provide options for optically-addressable electron spins and are promising for quantum sensing. Here, we present a luminescent triradical comprising three trityl groups covalently attached to a central phenyl ring. We find two distinct photoluminescence bands at 633 nm and 690 nm with different temporal evolutions, which we attribute to excited quartet and doublet states respectively...</p>
                             </details>
-                            <p class="links"><a href="https://arxiv.org/abs/2610.38762" target="_blank" rel="noopener">View on arXiv</a></p>
+                            <p class="links"><a href="https://arxiv.org/abs/2610.38762" target="_blank" rel="noopener">View on arXiv</a> <button type="button" aria-controls="film">Watch summary</button></p>
+                        </div>
+                        <div class="film" id="film" hidden>
+                            <video controls playsinline preload="none" width="1080" height="1080" src="docs/assets/web/triradical-summary.mp4" aria-label="Summary animation of the paper, one minute, with music" aria-describedby="film-text"></video>
+                            <p id="film-text" hidden>Spins can be up or down, forming a two-level system: a qubit. Qubits can act as sensors: a magnet widens the energy gap. With more levels, a qudit can be more sensitive. Our candidate: one molecule, three unpaired electrons. Quartet: all spins aligned, glows at 633 nm. Doublet: one spin flipped, glows at 690 nm. So its color reveals its spin state. The quartet has four levels. The outer two quartet levels cross to the doublet more easily, leading to spin polarization upon laser excitation, at 100 K. Microwaves cause spins to oscillate between the levels, at 80 K. So microwaves dim the glow at room temperature, a 0.017% dip at 106 MHz, and so do magnetic fields as small as 5 mT, by up to 3%.</p>
                         </div>
                     </article>
                 </div>
@@ -309,10 +313,10 @@
     </main>
 
     <!-- Cache-busting: bump v= on each deploy -->
-    <script src="sims/stage.js?v=2026122336" defer></script>
-    <script src="sims/hero.js?v=2026122336" defer></script>
-    <script src="sims/papers.js?v=2026122336" defer></script>
-    <script src="sims/labs.js?v=2026122336" defer></script>
-    <script src="script.js?v=2026122336" defer></script>
+    <script src="sims/stage.js?v=2026122340" defer></script>
+    <script src="sims/hero.js?v=2026122340" defer></script>
+    <script src="sims/papers.js?v=2026122340" defer></script>
+    <script src="sims/labs.js?v=2026122340" defer></script>
+    <script src="script.js?v=2026122340" defer></script>
 </body>
 </html>
