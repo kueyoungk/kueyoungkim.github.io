@@ -1,190 +1,86 @@
-document.addEventListener('DOMContentLoaded', function () {
-    // -----------------------------
-    // Mobile nav toggle (hamburger)
-    // -----------------------------
-    const navToggle = document.querySelector('.nav-toggle');
-    const nav = document.querySelector('.menu nav');
+/* Page behaviour: navigation, lab photo, research path. */
+(() => {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    $('#year').textContent = new Date().getFullYear();
 
-    if (navToggle && nav) {
-        navToggle.addEventListener('click', () => {
-        nav.classList.toggle('is-open');
-        });
+    /* ---------- pause button ---------- */
+    const motion = $('#motion');
+    const label = () => { const s = Stage.paused ? 'Play motion' : 'Pause motion'; motion.setAttribute('aria-label', s); motion.title = s; motion.classList.toggle('is-paused', Stage.paused); };
+    motion.addEventListener('click', () => { Stage.setPaused(!Stage.paused); label(); }); label();
 
-        // Close menu after clicking an anchor link (mobile)
-        nav.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener('click', () => {
-            nav.classList.remove('is-open');
-        });
-        });
+    /* ---------- lab photo: the beam opens outward from the sample ---------- */
+    const lab = $('#lab'), photo = $('img', lab);
+    function lightLab() {
+        const b = lab.getBoundingClientRect(), k = Math.max(b.width / 2200, b.height / 1185), X = 0.537, Y = 0.515;
+        lab.style.setProperty('--sx', `${(b.width - 2200 * k) * 0.54 + 2200 * k * X}px`);
+        lab.style.setProperty('--sy', `${(b.height - 1185 * k) * 0.5 + 1185 * k * Y}px`);
+        const p = Stage.reduced ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.75 - b.top) / (innerHeight * 0.85)));
+        lab.style.setProperty('--on', (0.06 + p * p * 1.1).toFixed(3));
     }
 
-    // -----------------------------
-    // Smooth scroll for nav links
-    // -----------------------------
-    document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
-        link.addEventListener('click', (e) => {
-            const targetId = link.getAttribute('href');
-            const target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+    /* ---------- research path: drawn like a droplet's track ---------- */
+    const track = $('#track'), svg = $('.track-line'), ink = $$('.track-ghost, .track-ink, .track-dots, .track-reveal', svg), reveal = $('.track-reveal', svg), drop = $('.track-drop', svg);
+    let len = 0, nodes = [];
+    function plot() {
+        const b = track.getBoundingClientRect();
+        const pts = $$('canvas', track).map((c) => { const r = c.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
+        const all = [];
+        pts.forEach((p, i) => {
+            all.push(p); const q = pts[i + 1]; if (!q) return;
+            // leave downward, wander across the gap between rows, arrive from above,
+            // so the track never runs through the text beside a station
+            const dx = q[0] - p[0], dy = q[1] - p[1], s = i % 2 ? 1 : -1, amp = Math.min(20, Math.abs(dx) * 0.05), stacked = Math.abs(dx) < 60;
+            const via = stacked ? [[0.3, 0.42, 0.45], [0.7, 0.58, -0.45]] : [[0.05, 0.36, 0], [0.27, 0.48, 1], [0.5, 0.5, -1], [0.73, 0.52, 1], [0.95, 0.64, 0]];
+            for (const [fx, fy, a] of via) all.push([p[0] + dx * fx + (stacked ? s * a * 26 : 0), p[1] + dy * fy + (stacked ? 0 : s * a * amp)]);
         });
-    });
-
-    // -----------------------------
-    // Back-to-top button
-    // -----------------------------
-    const backToTopBtn = document.getElementById('back-to-top');
-    const headerPhoto = document.querySelector('.header-photo');
-
-    if (backToTopBtn && headerPhoto) {
-        const onScrollBackToTop = () => {
-            const headerBottom = headerPhoto.offsetTop + headerPhoto.offsetHeight;
-            if (window.scrollY > headerBottom) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
-            }
-        };
-
-        window.addEventListener('scroll', onScrollBackToTop, { passive: true });
-        onScrollBackToTop(); // run once on load
-
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    // Respect reduced motion (applies to reveal + parallax)
-    const prefersReducedMotion =
-        window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // -----------------------------
-    // Mission statement word reveal
-    // -----------------------------
-    const missionEl = document.querySelector('.mission-statement');
-    if (missionEl) {
-        const text = missionEl.textContent.trim();
-        const words = text.split(/\s+/);
-        const fadeDurationMs = 600;
-        const staggerMs = 140;
-
-        missionEl.textContent = '';
-
-        words.forEach((word, index) => {
-            const wordDelayMs = index * staggerMs;
-            const span = document.createElement('span');
-            span.textContent = word;
-            span.classList.add('mission-word');
-
-            const normalized = word.replace(/[^\w]/g, '').toLowerCase();
-            if (normalized === 'materials' || normalized === 'innovation') {
-                span.classList.add('mission-highlight');
-                span.style.setProperty('--highlight-delay', `${wordDelayMs + 400}ms`);
-            }
-
-            span.style.setProperty('--word-delay', `${wordDelayMs}ms`);
-            missionEl.appendChild(span);
-
-            if (index < words.length - 1) {
-                missionEl.appendChild(document.createTextNode(' '));
-            }
-        });
-
-    }
-
-    // -----------------------------
-    // See More / See Less toggles
-    // -----------------------------
-    document.querySelectorAll('.toggle-button').forEach((button) => {
-    button.addEventListener('click', () => {
-        // Works for either publications or projects markup
-        const info = button.closest('.publication-info') || button.closest('.project-info');
-        if (!info) return;
-
-        const moreText = info.querySelector('.more-text');
-        if (!moreText) return;
-
-        const isHidden = getComputedStyle(moreText).display === 'none';
-
-        if (isHidden) {
-        // Prefer inline for <span> inside <p>, otherwise block
-        const displayMode = (moreText.tagName.toLowerCase() === 'span') ? 'inline' : 'block';
-        moreText.style.display = displayMode;
-
-        button.textContent = 'See Less';
-
-        // If reveal is accidentally applied, force visibility
-        if (moreText.classList.contains('reveal')) {
-            moreText.classList.add('is-visible');
+        let d = `M${all[0]}`;
+        for (let i = 0; i < all.length - 1; i++) {
+            const a = all[i - 1] || all[i], p = all[i], q = all[i + 1], z = all[i + 2] || q;
+            d += `C${p[0] + (q[0] - a[0]) / 6},${p[1] + (q[1] - a[1]) / 6} ${q[0] - (z[0] - p[0]) / 6},${q[1] - (z[1] - p[1]) / 6} ${q}`;
         }
-        } else {
-        moreText.style.display = 'none';
-        button.textContent = 'See More';
-
-        if (moreText.classList.contains('reveal')) {
-            moreText.classList.remove('is-visible');
-        }
-        }
-    });
-    });
-
-    // -----------------------------
-    // Scroll reveal (fade/slide-in)
-    // -----------------------------
-    const revealEls = Array.from(document.querySelectorAll('.reveal'));
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-    } else {
-        const observer = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target); // stay visible after first reveal
-            }
-            });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -5% 0px' }
-        );
-
-        revealEls.forEach((el) => observer.observe(el));
+        ink.forEach((p) => p.setAttribute('d', d));
+        const g = $('#time'); g.setAttribute('y1', pts[0][1]); g.setAttribute('y2', pts[pts.length - 1][1]);
+        const m = $('#track-mask'); for (const [k, v] of [['x', -60], ['y', -60], ['width', b.width + 120], ['height', b.height + 120]]) m.setAttribute(k, v);
+        len = reveal.getTotalLength(); reveal.style.strokeDasharray = `${len} ${len}`;
+        nodes = []; for (let i = 0; i <= 300; i++) { const p = reveal.getPointAtLength(len * i / 300); nodes.push([p.x, p.y]); }
+        runTrack();
+    }
+    function runTrack() {
+        if (!len) return;
+        // Advance along the path until the tip reaches the middle of the screen.
+        const y = innerHeight * 0.62 - track.getBoundingClientRect().top; let i = 0;
+        if (Stage.reduced) i = 300; else while (i < 300 && nodes[i][1] < y) i++;
+        if (!Stage.reduced && i > 0 && i < 300) { const a = nodes[i - 1][1], c = nodes[i][1]; i = i - 1 + (y - a) / ((c - a) || 1); }
+        const k = Math.min(299, i | 0), f = Math.min(1, i - k), p = [0, 1].map((c) => nodes[k][c] + (nodes[k + 1][c] - nodes[k][c]) * f);
+        reveal.style.strokeDashoffset = len * (1 - i / 300);
+        drop.setAttribute('transform', `translate(${p})`);
+        drop.style.opacity = i > 0 ? 1 : 0;
     }
 
-    // -----------------------------
-    // Parallax header image
-    // -----------------------------
-    const headerImg = document.querySelector('.header-photo img');
-
-    if (!prefersReducedMotion && headerImg) {
-        let ticking = false;
-        const speed = 0.4; // smaller = slower movement
-        const scale = 1.05; // avoid visible edges
-
-        const updateParallax = () => {
-        const y = window.scrollY || window.pageYOffset || 0;
-        headerImg.style.transform = `translate3d(0, ${y * speed}px, 0) scale(${scale})`;
-        ticking = false;
-        };
-
-        const onScroll = () => {
-        if (!ticking) {
-            window.requestAnimationFrame(updateParallax);
-            ticking = true;
-        }
-        };
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-        updateParallax();
+    /* ---------- navigation state ---------- */
+    const bar = $('#bar'), links = $$('nav a', bar), sections = links.map((a) => $(a.hash));
+    const light = [$('.about'), $('.bright-field')], red = $('.contact'), dewet = $('#dewet');
+    const covers = (el, y) => { const b = el.getBoundingClientRect(); return b.top <= y && b.bottom > y; };
+    function nav() {
+        const y = 32;
+        bar.classList.toggle('solid', !covers($('.hero'), y) && !covers(lab, y));
+        bar.classList.toggle('on-light', light.some((e) => covers(e, y)) && !covers(dewet, y));
+        bar.classList.toggle('on-red', covers(red, y));
+        let now = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop();
+        if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) now = red;
+        links.forEach((a, i) => (sections[i] === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     }
 
-    // -----------------------------
-    // Footer year (optional: keeps it all in one place)
-    // -----------------------------
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
-});
+    let queued = false;
+    const update = () => { queued = false; nav(); lightLab(); runTrack(); };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    const ro = new ResizeObserver(() => { plot(); update(); }); ro.observe(track); ro.observe(document.body);
+    plot(); update();
+
+    /* ---------- entrances ---------- */
+    if (!Stage.reduced) {
+        const els = $$('.bio > *, .paper-text > .gist, .track li, .record section, .cv h2, .mail');
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('settle'); io.observe(el); } });
+    }
+})();

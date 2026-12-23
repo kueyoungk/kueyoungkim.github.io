@@ -2,320 +2,304 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kueyoung Kim</title>
+    <meta name="description" content="Kueyoung Kim is a Churchill Scholar and PhD student at the Cavendish Laboratory, University of Cambridge, working on luminescent high-spin organic molecules and active droplets." />
+    <meta name="theme-color" content="#260e9f" />
+    <link rel="canonical" href="https://www.kueyoungkim.com/" />
+
+    <!-- Link previews (LinkedIn, X, Slack, email) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kueyoung Kim" />
+    <meta property="og:description" content="Orchestrating molecular spins using light and magnets for the next generation of optoelectronic technology. PhD student, Cavendish Laboratory, University of Cambridge." />
+    <meta property="og:url" content="https://www.kueyoungkim.com/" />
+    <meta property="og:image" content="https://www.kueyoungkim.com/docs/assets/web/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="docs/assets/favicon.ico" type="image/x-icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
+
     <!-- Cache-busting: bump v= on each deploy -->
-    <link rel="stylesheet" href="style.css?v=202606182" />
-    <link rel="icon" type="image/x-icon" href="docs/assets/favicon.ico">
+    <link rel="stylesheet" href="style.css?v=2026122323" />
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kueyoung Kim",
+        "url": "https://www.kueyoungkim.com/",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "The Pennsylvania State University" },
+        "sameAs": [
+            "https://orcid.org/0009-0001-7058-705X",
+            "https://scholar.google.com/citations?user=x9s75vIAAAAJ",
+            "https://www.linkedin.com/in/kueyoung-kim/",
+            "https://github.com/kueyoungk",
+            "https://x.com/kueyoung_k"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <header>
-        <div class="menu">
-            <div class="name reveal">Kueyoung Kim</div>
-            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
-            <nav>
-                <ul>
-                    <li class="reveal"><a href="#about">About</a></li>
-                    <li class="reveal"><a href="#publications">Publications</a></li>
-                    <li class="reveal"><a href="#cv">CV</a></li>
-                    <li class="reveal"><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-        <div class="header-photo">
-            <img src="docs/assets/MPL_banner.jpeg" alt="Header Photo" />
+    <a class="skip" href="#about">Skip to content</a>
 
-            <div class="header-overlay reveal">
-                <p class="mission-statement">Attacking human problems with materials innovation</p>
-            </div>
-        </div>
+    <header class="bar" id="bar">
+        <a class="bar-name" href="#top" aria-label="Kueyoung Kim, back to top">
+            <span class="full">Kueyoung Kim</span><span class="short" aria-hidden="true">KK</span>
+        </a>
+        <nav aria-label="Main">
+            <a href="#about">About</a>
+            <a href="#publications">Publications</a>
+            <a href="#cv">CV</a>
+            <a href="#contact">Contact</a>
+            <button class="motion" id="motion" type="button" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 6v12M16 6v12" /><path class="play" d="M8 5.5v13l11-6.5z" /></svg></button>
+        </nav>
     </header>
 
-    <main class="main-content">
-        <!-- about section -->
-        <section id="about" class="about-section">
-            <div class="about-header reveal">
-                <h2>About</h2>
-            </div>
-
-            <div class="about-container">
-                <div class="headshot reveal">
-                    <img src="docs/assets/IMG_4959.jpeg" alt="Professional Headshot" />
+    <main>
+        <!-- ============ HERO: glowing spins and a magnet (sims/hero.js) ============ -->
+        <section class="hero" id="top">
+            <canvas class="hero-gl" id="hero-gl" aria-hidden="true"></canvas>
+            <h1 class="hero-name" id="hero-name"><span>Kueyoung</span> <span>Kim</span></h1>
+            <div class="hero-foot">
+                <div class="hero-text">
+                    <p class="mission">Orchestrating molecular spins using light and magnets for the next generation of optoelectronic technology</p>
+                    <p class="role">Churchill Scholar and PhD student at the Cavendish Laboratory, University of Cambridge</p>
                 </div>
+            </div>
+        </section>
 
+        <!-- ============ ABOUT ============ -->
+        <section class="about" id="about">
+            <div class="wrap about-grid">
+                <img class="portrait" src="docs/assets/web/portrait.webp" width="1000" height="1296" alt="Portrait of Kueyoung Kim" />
                 <div class="bio">
-                    <p class="reveal">
-                        Kueyoung is a Churchill Scholar and PhD student at the Cavendish Laboratory, University of Cambridge, where he is in the group of Prof. Richard Friend. His research focuses on designing and characterizing high-spin luminescent organic molecules for use in quantum information science and organic photovoltaics. 
-                        He graduated summa cum laude (4.0 GPA) from Penn State with honors in chemistry where he worked with Prof. Lauren Zarzar on using emulsions as an dynamic and responsive materials platform. 
+                    <h2>About</h2>
+                    <p class="lead">
+                        Kueyoung is a Churchill Scholar and PhD student at the Cavendish Laboratory, University of Cambridge, where he is in the group of Prof. Richard Friend. His research focuses on designing and characterizing high-spin luminescent organic molecules for use in quantum information science and organic photovoltaics. He graduated summa cum laude (4.0 GPA) from Penn State with honors in chemistry, where he worked with Prof. Lauren Zarzar on using emulsions as a dynamic and responsive materials platform.
                     </p>
+                    <p>
+                        Through his interdisciplinary research projects ranging from using mechanical force to drive organic reactions to modeling photosynthetic energy transport with DNA origami, he has had the opportunity to join diverse scientific communities across the world, including at the University of Pennsylvania, UC Berkeley, the Max Planck Institute for Dynamics and Self-Organization, and MIT. With the goal of harnessing materials to address problems in sustainability during his research career as a professor, he is determined to apply his collaborative mindset and ceaseless curiosity at the intersection of chemistry, physics, and biology.
+                    </p>
+                    <p>
+                        Outside of the lab, Kueyoung organizes science outreach for local K12 students and served as the President of the Eberly College of Science’s student ambassador organization. In his free time, you can find Kueyoung lumbering through his (admittedly daunting) stack of “to be read” literary fiction, lifting heavy objects for fun in the gym, and agonizing over his coffee-brewing technique.
+                    </p>
+                    <p class="interests"><b>Interests</b> Materials, Sustainability, Physical Chemistry, Physical Biology</p>
+                </div>
+            </div>
+        </section>
 
-                    <p class="reveal">
-                        Through his interdisciplinary research projects ranging from using mechanical force to drive organic reactions
-                        to modeling photosynthetic energy transport with DNA origami, he has had the opportunity 
-                        to join diverse scientific communities across the world, including at the University of Pennsylvania, 
-                        UC Berkeley, the Max Planck Institute for Dynamics and Self-Organization, and MIT. 
-                        With the goal of harnessing materials to address problems in sustainability during his research career as a professor, he is determined 
-                        to apply his collaborative mindset and ceaseless curiosity at the intersection of chemistry, physics, and biology. 
-                    </p>
-
-                    <p class="reveal">
-                        Outside of the lab, Kueyoung organizes science outreach for local K12 students and served as the President of the Eberly College of Science’s student ambassador organization. 
-                        In his free time, you can find Kueyoung lumbering through his (admittedly daunting) stack of "to be read" literary fiction, lifting heavy objects for fun in the gym, 
-                        and agonizing over his coffee-brewing technique. 
-                    </p>
+        <!-- ============ PUBLICATIONS: CAMBRIDGE ============ -->
+        <section class="publications" id="publications">
+            <div class="lab" id="lab">
+                <img src="docs/assets/web/lab-emission.webp" width="2200" height="1185" alt="Lab photograph: a sample glowing red under violet light, mounted between optics." loading="lazy" />
+                <div class="lab-dark" aria-hidden="true"></div>
+                <div class="wrap lab-text">
+                    <h2>Publications</h2>
                 </div>
             </div>
 
-            <div class="bio-subtext reveal">
-                <p><strong>Select Awards:</strong> <ul style="margin-top:-15px;"><li class = "reveal">Cambridge Trust International Scholarship (2026)</li><li class = "reveal">Churchill Scholarship (2025)</li><li class = "reveal">NSF GRFP (Declined, 2025 & 2026)</li><li class = "reveal">Goldwater Scholarship (2023)</li><li class = "reveal">Penn State Millennium Scholars Program (2021)</li></ul>
-                <div class = "reveal"><strong>Interests:</strong> Materials, Sustainability, Physical Chemistry, Physical Biology <br>
-                <strong>Email:</strong> <a href="mailto:kek36@cam.ac.uk">kek36@cam.ac.uk</a></div></p>
+            <div class="dark-field">
+                <div class="wrap">
+                    <h3 class="place">University of Cambridge, 2025–&#8288;present</h3>
+
+                    <article class="paper">
+                        <div class="rig" id="triradical">
+                            <canvas aria-hidden="true"></canvas>
+                            <div class="spin-buttons" role="group" aria-label="Flip each spin">
+                                <button type="button" aria-pressed="true" aria-label="Top spin, up"></button>
+                                <button type="button" aria-pressed="true" aria-label="Left spin, up"></button>
+                                <button type="button" aria-pressed="true" aria-label="Right spin, up"></button>
+                            </div>
+                            <p class="readout" aria-live="polite"></p>
+                        </div>
+                        <div class="paper-text">
+                            <p class="gist">Three unpaired electrons, one molecule. Flip a spin and the color changes.</p>
+                            <h4>A Luminescent Organic Triradical as an Optically Addressable Qudit</h4>
+                            <p class="authors"><b>K.&nbsp;Kim</b>*, A.&nbsp;Bhanja*, A.&nbsp;Inglis*, W.&nbsp;K.&nbsp;Myers, S.&nbsp;L.&nbsp;Bayliss<sup>#</sup>, R.&nbsp;H.&nbsp;Friend<sup>#</sup>, P.&nbsp;Murto<sup>#</sup></p>
+                            <p class="venue">arXiv:2610.38762, 2026</p>
+                            <details>
+                                <summary>Abstract</summary>
+                                <p>Luminescent molecular trityl radicals provide options for optically-addressable electron spins and are promising for quantum sensing. Here, we present a luminescent triradical comprising three trityl groups covalently attached to a central phenyl ring. We find two distinct photoluminescence bands at 633 nm and 690 nm with different temporal evolutions, which we attribute to excited quartet and doublet states respectively...</p>
+                            </details>
+                            <p class="links"><a href="https://arxiv.org/abs/2610.38762" target="_blank" rel="noopener">View on arXiv</a></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- ============ PUBLICATIONS: PENN STATE ============ -->
+            <div class="bright-field">
+                <div class="wrap">
+                    <h3 class="place">The Pennsylvania State University, 2021–&#8288;25</h3>
+
+                    <article class="paper">
+                        <div class="rig" id="memory">
+                            <canvas role="img" aria-label="Simulation of oil droplets swimming in a circular well, leaving tracks colored from cyan to magenta over time."></canvas>
+                            <div class="controls">
+                                <div class="seg" role="group" aria-label="Add a droplet by starting diameter">
+                                    <button type="button" data-d="50">Add 50 µm</button>
+                                    <button type="button" data-d="75">Add 75 µm</button>
+                                    <button type="button" data-d="100">Add 100 µm</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="paper-text">
+                            <p class="gist">Two drops, same size, same dish. One swims and one has stopped, because they started out different.</p>
+                            <h4>History-dependent motility of active droplets</h4>
+                            <p class="authors">Q.&nbsp;Le*, <b>K.&nbsp;Kim</b>*, B.&nbsp;Kaehr, L.&nbsp;D.&nbsp;Zarzar<sup>#</sup></p>
+                            <p class="venue"><em>Matter</em>, 2026</p>
+                            <details>
+                                <summary>Abstract</summary>
+                                <p>Marangoni-driven self-propelled droplets have attracted considerable attention as a platform to study active soft matter and collective behavior. The speed of active drops is generally assumed to be determined by instantaneous diameter and solubilization rate, which together dictate the spontaneously generated interfacial tension gradients across the drop surface and induce propulsion; the history of the droplet has not before been considered. Here, we report that active droplets can exhibit a type of memory wherein the temporal history of the droplet, particularly the starting diameter, influences the droplet speed...</p>
+                            </details>
+                            <p class="links"><a href="docs/pdfs/2026_memory_drops_arxiv.pdf" target="_blank" rel="noopener">View article</a></p>
+                        </div>
+                    </article>
+
+                    <article class="paper flip">
+                        <div class="rig" id="chemistry">
+                            <canvas role="img" aria-label="Simulation of oil droplets that repel, attract or chase each other."></canvas>
+                            <div class="controls">
+                                <div class="seg" role="group" aria-label="Droplet interaction">
+                                    <button type="button" data-mode="repel" aria-pressed="false">Repel</button>
+                                    <button type="button" data-mode="attract" aria-pressed="false">Attract</button>
+                                    <button type="button" data-mode="chase" aria-pressed="true">Chase</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="paper-text">
+                            <p class="gist">Oil, water and surfactant are enough to make droplets that repel, attract or chase each other.</p>
+                            <h4>Chemical programming of solubilizing, non-equilibrium active droplets</h4>
+                            <p class="authors"><b>K.&nbsp;Kim</b>, R.&nbsp;Balaj, L.&nbsp;D.&nbsp;Zarzar<sup>#</sup></p>
+                            <p class="venue"><em>Accounts of Chemical Research</em>, 2024</p>
+                            <details>
+                                <summary>Abstract</summary>
+                                <p>The multifunctionality and resilience of living systems has inspired an explosion of interest in creating materials with life-like properties. Just as life persists out-of-equilibrium, we too should try to design materials that are thermodynamically unstable but can be harnessed to achieve desirable, adaptive behaviors...</p>
+                            </details>
+                            <p class="links"><a href="docs/pdfs/2024_Accounts-of-Chem-Res_active_drops.pdf" target="_blank" rel="noopener">View article</a></p>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="dewet" id="dewet">
+                    <div class="dewet-stage">
+                        <div class="wrap dewet-grid">
+                            <div class="dewet-film">
+                                <canvas id="dewet-canvas" width="600" height="375" role="img" aria-label="Microscope footage: an oil drop on a surface slowly beads up, becomes round and rolls away."></canvas>
+                                <div class="dewet-progress" aria-hidden="true"><i></i></div>
+                            </div>
+                            <div class="paper-text">
+                                <p class="gist">Scroll to run the experiment. The oil lets go of the surface on its own.</p>
+                                <h4>Liquid-liquid surfactant partitioning drives dewetting of oil from hydrophobic surfaces</h4>
+                                <p class="authors"><b>K.&nbsp;Kim</b>*, W.&nbsp;Xue*, L.&nbsp;D.&nbsp;Zarzar<sup>#</sup></p>
+                                <p class="venue"><em>Journal of Colloid and Interface Science</em>, 2024</p>
+                                <details>
+                                    <summary>Abstract</summary>
+                                    <p>Sessile droplets solubilizing in surfactant solution are frequently encountered in practice, but the factors governing their non-equilibrium dynamics are not well understood. Here, we investigate mechanisms by which solubilizing, sessile oil droplets in aqueous surfactant solution dewet from hydrophobic substrates and spread on hydrophilic substrates...</p>
+                                </details>
+                                <p class="links"><a href="docs/pdfs/2024_JCIS_dewetting_drops.pdf" target="_blank" rel="noopener">View article</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="wrap"><p class="key">* equal contribution, # corresponding author</p></div>
+            </div>
+        </section>
+
+        <!-- ============ CV ============ -->
+        <section class="cv" id="cv">
+            <div class="wrap">
+                <h2>Curriculum Vitae</h2>
+
+                <div class="track" id="track">
+                    <svg class="track-line" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="time" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+                                <stop offset="0" stop-color="#58b0d8" /><stop offset=".34" stop-color="#4879d6" /><stop offset=".68" stop-color="#8d4fc0" /><stop offset="1" stop-color="#e04fa6" />
+                            </linearGradient>
+                            <mask id="track-mask" maskUnits="userSpaceOnUse"><path class="track-reveal" /></mask>
+                        </defs>
+                        <path class="track-ghost" />
+                        <g mask="url(#track-mask)"><path class="track-ink" stroke="url(#time)" /><path class="track-dots" stroke="url(#time)" /></g>
+                        <g class="track-drop"><circle r="13" /><circle class="in" r="6" /></g>
+                    </svg>
+                    <ol>
+                        <li><canvas data-lab="emulsion" aria-hidden="true"></canvas><div><p class="when">2021–2025</p><h3>Penn State, Dept. of Chemistry</h3><p>Non-equilibrium dynamics of oil-in-water emulsions</p><p class="adv">Advisor: Lauren Zarzar</p></div></li>
+                        <li><canvas data-lab="shear" aria-hidden="true"></canvas><div><p class="when">Summer 2022</p><h3>UPenn, Dept. of Mechanical Engineering and Applied Mechanics</h3><p>Shear-driven mechanochemical reactions</p><p class="adv">Advisor: Robert Carpick</p></div></li>
+                        <li><canvas data-lab="micelle" aria-hidden="true"></canvas><div><p class="when">Summer 2023</p><h3>UC Berkeley, Dept. of Chemistry</h3><p>Micellar drug delivery to glioblastoma</p><p class="adv">Advisor: Matthew Francis</p></div></li>
+                        <li><canvas data-lab="polarity" aria-hidden="true"></canvas><div><p class="when">Fall 2023</p><h3>Max Planck Institute for Dynamics and Self-Organization</h3><p>Thermodynamic modeling of cellular polarization</p><p class="adv">Advisor: David Zwicker</p></div></li>
+                        <li><canvas data-lab="exciton" aria-hidden="true"></canvas><div><p class="when">Summer 2024</p><h3>MIT, Dept. of Biological Engineering</h3><p>Entropy-driven excitonic energy transport on DNA origami</p><p class="adv">Advisor: Mark Bathe</p></div></li>
+                        <li><canvas data-lab="spin" aria-hidden="true"></canvas><div><p class="when">2025–present</p><h3>University of Cambridge, Dept. of Physics</h3><p>Employing high-spin luminescent molecules for quantum technology and solar energy</p><p class="adv">Advisor: Richard Friend</p></div></li>
+                    </ol>
+                </div>
+
+                <div class="record">
+                    <section>
+                        <h3>Education</h3>
+                        <dl>
+                            <dt>2026–</dt><dd><b>PhD Physics, University of Cambridge</b> [expected]<br />Advisor: Prof. Sir Richard Friend</dd>
+                            <dt>2025–2026</dt><dd><b>MPhil Physics, University of Cambridge</b> [expected]<br />Advisor: Prof. Sir Richard Friend</dd>
+                            <dt>2021–2025</dt><dd><b>B.S. Chemistry, Penn State</b>, GPA 4.0/4.0<br />Advisor: Prof. Lauren Zarzar<br />Thesis: <i>Non-equilibrium dynamics of oil-in-water emulsions arising from mass transport phenomena</i></dd>
+                        </dl>
+                    </section>
+                    <section>
+                        <h3>Select honors</h3>
+                        <dl>
+                            <dt>2026</dt><dd>Cambridge Trust International Scholarship in Physical Sciences</dd>
+                            <dt>2025, 2026</dt><dd>NSF Graduate Research Fellowship Program (declined)</dd>
+                            <dt>2025</dt><dd>Churchill Scholar</dd>
+                            <dt>2024</dt><dd>Rhodes Scholarship Finalist</dd>
+                            <dt>2023, 2026</dt><dd>Best Poster Award, ACS National Meeting (COLL)</dd>
+                            <dt>2023</dt><dd>Goldwater Scholarship</dd>
+                            <dt>2021</dt><dd>Millennium Scholars Program</dd>
+                        </dl>
+                    </section>
+                    <section>
+                        <h3>Service and leadership</h3>
+                        <dl>
+                            <dt>2026</dt><dd>Teaching, High Resolution Spectroscopy</dd>
+                            <dt>2021–2025</dt><dd>President, Science LionPride</dd>
+                            <dt>2021–2025</dt><dd>Independent K-12 Science Outreach</dd>
+                            <dt>2022–2025</dt><dd>Penn State Chemistry Research Ambassador</dd>
+                            <dt>Fa22, Sp23</dt><dd>Fluid Mechanics Teaching Assistant</dd>
+                            <dt>2021–2024</dt><dd>Event Supervisor, Science Olympiad at Penn State</dd>
+                        </dl>
+                    </section>
+                </div>
+
+                <p class="cv-link"><a href="docs/pdfs/KKim_CV_241114.pdf" target="_blank" rel="noopener">View full CV</a></p>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="contact" id="contact">
+            <div class="wrap">
+                <h2>Contact</h2>
+                <a class="mail" href="mailto:kek36@cam.ac.uk">kek36@cam.ac.uk</a>
+                <ul>
+                    <li><a href="https://scholar.google.com/citations?user=x9s75vIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+                    <li><a href="https://orcid.org/0009-0001-7058-705X" target="_blank" rel="noopener">ORCID</a></li>
+                    <li><a href="https://github.com/kueyoungk" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/kueyoung-kim/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://x.com/kueyoung_k" target="_blank" rel="noopener">X</a></li>
+                </ul>
+                <footer>
+                    <p>&copy; <span id="year">2026</span> Kueyoung Kim. All rights reserved.</p>
+                </footer>
             </div>
         </section>
     </main>
-        
-    <div class="separator-box reveal"></div> <!-- Dark gray box -->
-    
-    <main class="main-content">
-        <!-- publications section -->
-        <section id="publications" class="publications-section">
-            <h2 class="reveal">Publications</h2>
-            <h3 class="reveal">University of Cambridge, 2025-present</h3>
-
-            <!-- 2026  -->
-            <article class="publication-item reveal">
-                <div class="publication-year">2026</div>
-                <div class="publication-image">
-                    <img src="docs/assets/MPL_banner.jpeg" alt="Publication Image" />
-                </div>
-                <div class="publication-info">
-                    <p>
-                        <strong> Coming soon...</strong> <br>
-                    </p>
-                </div>
-            </article>
-            
-            <div class="pub-divider"></div>
-
-            <h3 class="reveal">The Pennsylvania State University, 2021–25</h3>
-
-            <!-- 2025 Penn State History Drops -->
-            <article class="publication-item reveal">
-                <div class="publication-year">2026</div>
-                <div class="publication-image">
-                    <img src="docs/assets/history_drops.jpg" alt="Publication Image" />
-                </div>
-                <div class="publication-info">
-                    <p>
-                        <strong> History-dependent motility of active droplets</strong> <br>
-                        Q. Le*, <u>K. Kim</u>*, B. Khaer, L. D. Zarzar<sup><font size=1> #</font></sup>, <em> Matter </em> <br>
-
-                        <span class="more-text">
-                            <strong>Abstract: </strong>Marangoni-driven self-propelled droplets have attracted considerable attention as a platform to study
-                            active soft matter and collective behavior. The speed of active drops is generally assumed to be
-                            determined by instantaneous diameter and solubilization rate, which together dictate the spontaneously
-                            generated interfacial tension gradients across the drop surface and induce propulsion; the history of the
-                            droplet has not before been considered. Here, we report that active droplets can exhibit a type of memory
-                            wherein the temporal history of the droplet, particularly the starting diameter, influences the droplet
-                            speed...
-                        </span>
-                    </p>
-                    <button class="toggle-button">See More</button>
-                    <a href="docs/pdfs/2026_memory_drops_arxiv.pdf" class="link-button" target="_blank">View Article</a>
-                </div>
-            </article>
-            
-            <div class="pub-divider"></div>
-
-            <!-- 2024 Penn State Accounts -->
-            <article class="publication-item reveal">
-                <div class="publication-year">2024</div>
-                <div class="publication-image">
-                    <img src="docs/assets/accounts.jpg" alt="publication Image" />
-                </div>
-                <div class="publication-info">
-                    <p>
-                        <strong> Chemical programming of solubilizing, non-equilibrium active droplets </strong> <br>
-                        <u>K. Kim</u>, R. Balaj, L. D. Zarzar<sup><font size=1> #</font></sup>, <em> Accounts of Chemical Research </em> <br>
-
-                        <span class="more-text">
-                            <strong>Abstract: </strong>The multifunctionality and resilience of living systems has
-                            inspired an explosion of interest in creating materials with life-like properties.
-                            Just as life persists out-of-equilibrium, we too should try to design materials
-                            that are thermodynamically unstable but can be harnessed to achieve
-                            desirable, adaptive behaviors...
-                        </span>
-                    </p>
-                    <button class="toggle-button">See More</button>
-                    <a href="docs/pdfs/2024_Accounts-of-Chem-Res_active_drops.pdf" class="link-button" target="_blank">View Article</a>
-                </div>
-            </article>
-            
-            <div class="pub-divider"></div>
-            
-            <!-- 2023 Penn State Dewetting -->
-            <article class="publication-item reveal">
-                <div class="publication-year">2024</div>
-                <div class="publication-image">
-                    <img src="docs/assets/dewetting_drop.gif" alt="Publication Image" />
-                </div>
-                <div class="publication-info">
-                    <p>
-                        <strong> Liquid-liquid surfactant partitioning drives dewetting of oil from hydrophobic surfaces </strong> <br>
-                        <u>K. Kim</u>*, W. Xue*, L. D. Zarzar<sup><font size=1> #</font></sup>, <em> Journal of Colloid and Interface Science </em> <br>
-                        <span class="more-text">
-                            <strong>Abstract: </strong>Sessile droplets solubilizing in surfactant solution are frequently encountered in practice, but the
-                            factors governing their non-equilibrium dynamics are not well understood. Here, we investigate mechanisms by
-                            which solubilizing, sessile oil droplets in aqueous surfactant solution dewet from hydrophobic substrates and
-                            spread on hydrophilic substrates...
-                        </span>
-                    </p>
-                    <button class="toggle-button">See More</button>
-                    <a href="docs/pdfs/2024_JCIS_dewetting_drops.pdf" class="link-button" target="_blank">View Article</a>
-                </div>
-            </article>
-
-            <p class="reveal">* equal contribution, # corresponding author</p>
-        </section>
-    </main>
-        
-    <!-- CV section -->
-    <section id="cv" class="cv-section">
-        <h2 class="reveal">Curriculum Vitae</h2>
-
-        <div class="cv-info">
-            <div class="short-cv-table reveal">
-                <div class="cv-column-left">
-                    <p><strong>Education</strong></p>
-                </div>
-                <div class="cv-column-right">
-                    <ul class = "reveal">
-                        PhD Physics, University of Cambridge, 2026– <span style="color: #9a9a9a">[expected]</span> <br>
-                        Advisor: Prof. Sir Richard Friend <br>
-                    </ul>
-                    <ul class = "reveal">
-                        MPhil Physics, University of Cambridge, 2025–2026 <span style="color: #9a9a9a">[expected]</span> <br>
-                        Advisor: Prof. Sir Richard Friend <br>
-                    </ul>
-                    <ul class = "reveal">
-                        B.S. Chemistry, Penn State, 2021–2025<br>
-                        Advisor: Prof. Lauren Zarzar <br>
-                        Thesis: <i>Non-equilibrium dynamics of oil-in-water emulsions arising from mass transport phenomenoma</i><br>
-                        GPA: 4.0/4.0
-                    </ul>
-                </div>
-            </div>
-
-            <div class="short-cv-table reveal">
-                <div class="cv-column-left">
-                    <p><strong>Research Experience</strong></p>
-                </div>
-                <div class="cv-column-right">
-                    <ul>
-                        <li class = "reveal"><u>University of Cambridge, Dept. of Physics</u><br>
-                        Advisor: Richard Friend <br>
-                        Topic: Employing high-spin luminescent molecules for quantum technology and solar energy<br>
-                        </li> 
-                        
-                        <li class = "reveal"><u>Penn State, Dept. of Chemistry</u><br>
-                        Advisor: Lauren Zarzar <br>
-                        Topic: Non-equilibrium dynamics of oil-in-water emulsions<br>
-                        </li> 
-
-                        <li class = "reveal"><u>MIT, Dept. of Biological Engineering</u><br>
-                        Advisor: Mark Bathe <br>
-                        Topic: Entropy-driven excitonic energy transport on DNA origami<br>
-                        </li> 
-
-                        <li class = "reveal"><u>Max Planck Institute for Dynamics and Self-Organization</u><br>
-                        Advisor: David Zwicker <br>
-                        Topic: Thermodynamic modeling of cellular polarization<br>
-                        </li> 
-
-                        <li class = "reveal"><u>UC Berkeley, Dept. of Chemistry</u><br>
-                        Advisor: Matthew Francis <br>
-                        Topic: Micellar drug delivery to glioblastoma<br>
-                        </li> 
-
-                        <li class = "reveal"><u>UPenn, Dept. of Mechanical Engineering and Applied Mechanics</u><br>
-                        Advisor: Robert Carpick <br>
-                        Topic: Shear-driven mechanochemical reactions</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="short-cv-table reveal">
-                <div class="cv-column-left">
-                    <p><strong>Select Honors</strong></p>
-                </div>
-                <div class="cv-column-right">
-                    <ul>
-                        <li class = "reveal">Cambridge Trust International Scholarship in Physical Sciences, 2026</li>
-                        <li class = "reveal">NSF Graduate Research Fellowship Program, 2025 & 2026 (declined)</li>
-                        <li class = "reveal">Churchill Scholar, 2025</li>
-                        <li class = "reveal">Rhodes Scholarship Finalist, 2024</li>
-                        <li class = "reveal">Best Poster Award, ACS National Meeting (COLL), 2023 & 2026</li>
-                        <li class = "reveal">Goldwater Scholarship, 2023</li>
-                        <li class = "reveal">Millennium Scholars Program, 2021</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="short-cv-table reveal">
-                <div class="cv-column-left">
-                    <p><strong>Service and Leadership</strong></p>
-                </div>
-                <div class="cv-column-right">
-                    <ul>
-                        <li class = "reveal">President, Science LionPride, 2021–2025 </li>
-                        <li class = "reveal">Independent K-12 Science Outreach, 2021–2025 </li>
-                        <li class = "reveal">Penn State Chemistry Research Ambassador, 2022–2025</li>
-                        <li class = "reveal">Fluid Mechanics Teaching Assistant, Fa22/Sp23</li>
-                        <li class = "reveal">Event Supervisor, Science Olympiad at Penn State, 2021–2024 </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <a href="docs/pdfs/KKim_CV_241114.pdf" class="cv-button reveal" target="_blank">View Full CV</a>
-    </section>
-        
-    <!-- contact section -->
-    <section id="contact" class="contact-section">
-        <h2 class="reveal">Contact</h2>
-        <div class="contact-logos reveal">
-            <a href="https://www.linkedin.com/in/kueyoung-kim/" target="_blank">
-                <img src="docs/assets/logo_linkedin.png" alt="LinkedIn" />
-            </a>
-            <a href="https://x.com/kueyoung_k" target="_blank">
-                <img src="docs/assets/logo_X.jpg" alt="Twitter" />
-            </a>
-            <a href="https://github.com/kueyoungk" target="_blank">
-                <img src="docs/assets/logo_github.png" alt="GitHub" />
-            </a>
-            <a href="https://scholar.google.com/citations?user=x9s75vIAAAAJ&hl=en" target="_blank">
-                <img src="docs/assets/logo_scholar.png" alt="Google Scholar" />
-            </a>
-            <a href="https://orcid.org/0009-0001-7058-705X" target="_blank">
-                <img src="docs/assets/logo_orcid.png" alt="OrCID" />
-            </a>
-            <a href="mailto:kek36@cam.ac.uk">
-                <img src="docs/assets/logo_email.png" alt="Email" />
-            </a>
-        </div>
-    </section>
-
-    <footer class="reveal">
-        <p>&copy; <span id="year"></span> Kueyoung Kim. All rights reserved.</p>
-    </footer>
-    
-    <!-- Back-to-top button -->
-    <button id="back-to-top" aria-label="Back to top">&#8679;</button>
 
     <!-- Cache-busting: bump v= on each deploy -->
-    <script src="script.js?v=20260618"></script>
-    <script>
-        document.getElementById("year").innerHTML = new Date().getFullYear();
-    </script>
+    <script src="sims/stage.js?v=2026122323" defer></script>
+    <script src="sims/hero.js?v=2026122323" defer></script>
+    <script src="sims/papers.js?v=2026122323" defer></script>
+    <script src="sims/labs.js?v=2026122323" defer></script>
+    <script src="script.js?v=2026122323" defer></script>
 </body>
 </html>
