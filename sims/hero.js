@@ -1,16 +1,16 @@
-/* HERO: a film of glowing spins and a bar magnet.
-   Every arrow gives off its own light. The pointer holds the magnet: spins
-   near it line up with its field and go dark, more so the closer it is, as in
-   magnetophotoluminescence. Nothing moves unless someone moves the magnet.
-   Schematic: the real change in light is small. */
+/* HERO: glowing spins around a turning bar magnet.
+   Every arrow points along the magnet's field where it stands, out of + and
+   into -. The stronger the field there, the dimmer the arrow, as in
+   magnetophotoluminescence. Schematic: the real change in light is small, and
+   the range of the field, a thousandfold across the screen, is compressed. */
 (() => {
     const hero = document.getElementById('top');
     const cv = document.getElementById('hero-gl');
     const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-    const TILT = -0.3;
+    const RATE = 2 * Math.PI / 15; // one turn in 15 seconds
 
-    let W = 0, H = 0, dpr = 1, foot = 0, reach = 280, size = 120, live = false, hub, U, texBar;
-    const magnet = { x: 0, y: 0 }, goal = { x: 0, y: 0, moved: false };
+    let W = 0, H = 0, dpr = 1, foot = 0, rod = 100, live = false, hub, U;
+    const magnet = { x: 0, y: 0, angle: -0.3 };
     let fresh = true; // something changed since the last drawing
 
     // ---------- layout ----------
@@ -18,85 +18,69 @@
         const w = hero.clientWidth, h = hero.clientHeight;
         if (w === W && h === H && !force) return;
         W = w; H = h; fresh = true;
-        reach = Math.max(105, Math.min(330, w * 0.21)); size = Math.max(50, Math.min(140, w * 0.09));
         const box = hero.getBoundingClientRect();
         foot = hero.querySelector('.hero-foot').getBoundingClientRect().top - box.top;
-        if (goal.moved) hold(goal.x, goal.y);
-        else { magnet.x = goal.x = w * (w > 860 ? 0.64 : 0.56); magnet.y = goal.y = (84 + foot) / 2; } // rest in the open field
+        magnet.x = w * (w > 860 ? 0.64 : 0.5); magnet.y = (84 + foot) / 2; // in the open space above the text
+        rod = Math.max(30, Math.min(120, w * 0.075 + 18, (foot - 84) * 0.36)); // half its length
         if (!live) return;
         dpr = Math.min(W > 1000 ? 1.5 : 2, devicePixelRatio || 1);
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
     }
 
-    function bar() {
-        const c = document.createElement('canvas'), w = c.width = 512, h = c.height = 192, x = c.getContext('2d');
-        const box = (i, r) => { x.beginPath(); x.roundRect(i, i, w - 2 * i, h - 2 * i, r); };
-        box(4, 40); x.fillStyle = '#0a0326'; x.fill(); box(14, 32); x.fillStyle = '#f4f2fc'; x.fill();
-        x.save(); box(28, 20); x.clip(); x.fillStyle = '#160546'; x.fillRect(0, 0, w / 2, h); x.restore();
-        x.font = Stage.font(104, 800); x.textAlign = 'center'; x.textBaseline = 'middle';
-        x.fillStyle = '#f4f2fc'; x.fillText('S', w * 0.27, h * 0.53); x.fillStyle = '#160546'; x.fillText('N', w * 0.74, h * 0.53);
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texBar);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); fresh = true;
-    }
-
-    // ---------- the magnet follows the pointer ----------
-    function hold(x, y) {
-        goal.moved = true; goal.x = Math.max(0, Math.min(W, x)); goal.y = Math.max(84, Math.min(foot - size * 0.45, y));
-    }
     function step(dt) {
-        const dx = goal.x - magnet.x, dy = goal.y - magnet.y, e = 1 - Math.exp(-dt * 13);
-        if (!dx && !dy) return;
-        const there = Math.abs(dx) + Math.abs(dy) < 0.05;
-        magnet.x = there ? goal.x : magnet.x + dx * e; magnet.y = there ? goal.y : magnet.y + dy * e; fresh = true;
+        magnet.angle = (magnet.angle + dt * RATE) % (2 * Math.PI); fresh = true;
     }
-    function point(e) {
-        const b = hero.getBoundingClientRect(); hold(e.clientX - b.left, e.clientY - b.top);
-        // Moving it is the visitor's own doing, so it still works when motion is paused.
-        if (hub && Stage.paused) { step(1); hub.touch(); }
-    }
-    hero.addEventListener('pointermove', point);
-    hero.addEventListener('click', point);
 
     // ---------- drawing ----------
     const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     const FRAG = `precision highp float;
-    uniform vec2 uSize; uniform vec4 uMag; uniform float uDpr, uFoot, uReach, uBarSize, uCell; uniform sampler2D uBar;
+    uniform vec2 uSize; uniform vec4 uMag; uniform float uDpr, uFoot, uRod, uCell;
     const vec3 PUMP = vec3(.149, .055, .624), DEEP = vec3(.086, .020, .275);
     // keeps the picture quiet behind the small text
     float calm(vec2 p) { return smoothstep(30., 96., p.y) * (1. - smoothstep(uFoot - 70., uFoot - 6., p.y)) * .9 + .1; }
-    // dipole field of the magnet
+    // field of a bar magnet: out of one pole, into the other
     vec2 field(vec2 p) {
-        vec2 r = p - uMag.xy, u = uMag.zw; float d2 = dot(r, r) + uReach * uReach * .1;
-        return uReach * uReach * uReach / (d2 * sqrt(d2)) * (3. * dot(u, r) / d2 * r - u);
+        vec2 n = p - uMag.xy - uMag.zw * uRod * .88, s = p - uMag.xy + uMag.zw * uRod * .88;
+        float a = dot(n, n) + 1., b = dot(s, s) + 1.;
+        return uRod * uRod * (n / (a * sqrt(a)) - s / (b * sqrt(b)));
     }
-    float light(vec2 b) { return 1. / (1. + 1.7 * length(b)); } // 1 far away, falling steadily toward the magnet
+    float dim(vec2 b) { return smoothstep(.10, .82, min(1., pow(length(b) * 1.1, .42))); } // 0 far away, 1 at the poles
     float hash(vec2 c) { return fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453); }
+    vec2 turn(vec2 r) { return vec2(dot(r, uMag.zw), dot(r, vec2(-uMag.w, uMag.z))); } // along the magnet, across it
+    float box(vec2 r, vec2 b, float c) { vec2 q = abs(r) - b + c; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - c; }
+    float plus(vec2 q, float arm, float w) { q = abs(q); if (q.y > q.x) q = q.yx; return max(q.x - arm, q.y - w); }
+    float minus(vec2 q, float arm, float w) { q = abs(q); return max(q.x - arm, q.y - w); }
     void main(){
         vec2 p = vec2(gl_FragCoord.x, uSize.y * uDpr - gl_FragCoord.y) / uDpr;
-        float k = calm(p), lit = light(field(p));
+        float k = calm(p);
+        float L = uRod, R = max(8., L * .125);
         float ch = uCell * .866, a = uCell * .30, aa = .8 / uDpr, row = floor(p.y / ch), arrow = 0., own = 1., halo = 0.;
         // this arrow, plus the halos of its neighbors
         for (int j = -1; j <= 1; j++) {
             float y = row + float(j), off = mod(y, 2.) * .5, near = floor(p.x / uCell - off);
             for (int i = -1; i <= 1; i++) {
                 vec2 id = vec2(near + float(i), y), c = vec2((id.x + off + .5) * uCell, (y + .5) * ch), q = p - c, B = field(c);
-                float b2 = dot(B, B), hold = smoothstep(.006, .22, b2 / (b2 + 1.)), th = 6.283 * hash(id), g = light(B);
-                vec2 d = normalize(mix(vec2(cos(th), sin(th)), normalize(B + 1e-6), hold) + 1e-4);
+                float g = 1. - dim(B), room = smoothstep(a * .5, a * 1.5, box(turn(c - uMag.xy), vec2(L, R), 0.)); // none drawn under the magnet
+                vec2 d = normalize(B);
                 float al = dot(q, d), pe = abs(dot(q, vec2(-d.y, d.x)));
                 float far = length(vec2(max(abs(al) - a * .8, 0.), pe)) / uCell;
-                halo += g * g * exp(-far * far * 34.);
+                halo += room * g * g * exp(-far * far * 34.);
                 float shaft = max(pe - uCell * .036, max(-a - al, al - a * .3)), head = max(pe - (a - al) * .64, a * .1 - al);
-                float s = 1. - smoothstep(-aa, aa, min(shaft, head * .85));
+                float s = room * (1. - smoothstep(-aa, aa, min(shaft, head * .85)));
                 if (s > arrow) { arrow = s; own = g; }
             }
         }
-        own = smoothstep(.08, .86, own);
-        vec3 c3 = mix(PUMP, DEEP, smoothstep(.1, 1.05, p.y / uSize.y)) * mix(.42, .88, lit) + vec3(1., .16, .13) * halo * .30 * k;
+        vec3 c3 = mix(PUMP, DEEP, smoothstep(.1, 1.05, p.y / uSize.y)) * mix(.88, .40, dim(field(p))) + vec3(1., .16, .13) * halo * .30 * k;
         c3 = mix(c3, mix(vec3(.27, .20, .50), vec3(1., .62, .54), own), arrow * mix(.9, 1., own) * k);
         c3 += (hash(gl_FragCoord.xy) - .5) / 255.;
 
-        vec2 r = p - uMag.xy; r = vec2(dot(r, uMag.zw), dot(r, vec2(-uMag.w, uMag.z))) / (uBarSize * vec2(1., .375)) + .5;
-        if (r.x > 0. && r.x < 1. && r.y > 0. && r.y < 1.) { vec4 bar = texture2D(uBar, r); c3 = mix(c3, bar.rgb, bar.a); }
+        // the magnet: a flat bar, + on the pearl half and - on the violet one; the signs stay upright as it turns
+        vec2 r = turn(p - uMag.xy), end = uMag.zw * (L - R * 1.15);
+        const vec3 PEARL = vec3(.957, .949, .988), VIOLET = vec3(.345, .259, .761);
+        float side = smoothstep(-aa, aa, r.x), arm = R * .46, w = max(.75, R * .075);
+        float sign = min(plus(p - uMag.xy - end, arm, w), minus(p - uMag.xy + end, arm, w));
+        vec3 bar = mix(mix(VIOLET, PEARL, side), mix(PEARL, DEEP, side), 1. - smoothstep(-aa, aa, sign));
+        c3 = mix(c3, bar, 1. - smoothstep(-aa, aa, box(r, vec2(L, R), 1.5)));
         gl_FragColor = vec4(c3, 1.);
     }`;
 
@@ -113,13 +97,6 @@
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         U = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (o[k] = gl.getUniformLocation(pr, k))) });
-        const texture = () => {
-            const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
-            for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-            return tx;
-        };
-        texBar = texture();
-        gl.uniform1i(U.uBar, 0);
         return true;
     }
 
@@ -127,8 +104,8 @@
         if (!live || !fresh) return; // the last picture stays on screen, so a still hero costs nothing
         fresh = false;
         gl.uniform2f(U.uSize, W, H); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uFoot, foot);
-        gl.uniform4f(U.uMag, magnet.x, magnet.y, Math.cos(TILT), Math.sin(TILT));
-        gl.uniform1f(U.uReach, reach); gl.uniform1f(U.uBarSize, size); gl.uniform1f(U.uCell, W < 600 ? 31 : W < 1100 ? 40 : 48);
+        gl.uniform4f(U.uMag, magnet.x, magnet.y, Math.cos(magnet.angle), Math.sin(magnet.angle));
+        gl.uniform1f(U.uRod, rod); gl.uniform1f(U.uCell, W < 600 ? 31 : W < 1100 ? 40 : 48);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
@@ -136,11 +113,11 @@
     function start() {
         live = initGL();
         if (!live) return; // the plain violet background stays
-        bar(); layout(true);
+        layout(true);
         hub = Stage.add(hero, { step, draw });
         hero.classList.add('live');
         const again = (force) => { layout(force); hub.touch(); };
-        document.fonts?.ready.then(() => { bar(); again(true); });
+        document.fonts?.ready.then(() => again(true));
         let queued = 0;
         new ResizeObserver(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(() => again()); }).observe(hero);
         cv.addEventListener('webglcontextlost', () => { live = false; hero.classList.remove('live'); });
