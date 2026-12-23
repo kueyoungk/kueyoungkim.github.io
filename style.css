@@ -133,18 +133,25 @@ details p { padding-top: 4px; }
 .links a:hover, .cv-link a:hover { background: var(--emission); color: var(--night); }
 /* a paper's summary animation: opened by the button beside its link */
 .links button { font: 600 1rem/1 var(--display); padding: 13px 20px; border: 2px solid currentColor; border-radius: 99px; background: none; color: inherit; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.links button:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: .35em; } /* keyboard focus, without a ring */
 @media (hover: hover) { .links button:hover { background: var(--emission); border-color: var(--emission); color: var(--night); } }
 @media (max-width: 560px) { .links a { padding-inline: 16px; } .links button { padding-inline: 14px; } } /* side by side on a small phone */
 /* a full-width band in the video's own background color, so the picture has no edges */
-.film { --film: #f5f7fb; --side: min(100cqw, 640px, 70svh); --top: clamp(20px, 3vw, 44px); position: relative; grid-column: 1 / -1; container-type: inline-size; padding-block: var(--top) clamp(12px, 1.5vw, 20px); background: var(--film); box-shadow: 0 0 0 100vmax var(--film); clip-path: inset(0 -100vmax); scroll-margin-top: var(--bar); }
+.film { --film: #f5f7fb; --side: min(100cqw, 640px, 70svh); --top: clamp(20px, 3vw, 44px); position: relative; display: flow-root; container-type: inline-size; margin-top: clamp(28px, 6vw, 96px); background: var(--film); box-shadow: 0 0 0 100vmax var(--film); clip-path: inset(0 -100vmax); scroll-margin-top: var(--bar); }
 /* the player is a strip taller than the picture, so its controls sit below it instead of over it */
-.film video { display: block; width: var(--side); height: calc(var(--side) + 64px); margin-inline: auto; object-fit: contain; object-position: top; background: var(--film); }
+.film video { display: block; width: var(--side); height: calc(var(--side) + 64px); margin: var(--top) auto clamp(12px, 1.5vw, 20px); object-fit: contain; object-position: top; background: var(--film); }
+.film[hidden] { display: none; }
 .film video:fullscreen { object-position: center; }
 /* waves that leave the picture fade out instead of being cut off at an invisible edge */
 .film::before, .film::after { content: ""; position: absolute; z-index: 1; top: var(--top); left: calc(50% - var(--side) / 2); width: calc(var(--side) * .07); height: var(--side); background: linear-gradient(90deg, var(--film), transparent); pointer-events: none; }
 .film::after { left: auto; right: calc(50% - var(--side) / 2); scale: -1 1; }
+.film-hide { position: absolute; z-index: 2; top: var(--top); right: 0; font: 600 1rem/1 var(--display); padding: 12px 18px; border: 2px solid currentColor; border-radius: 99px; background: var(--film); color: var(--ink); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.film-hide::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .6em; border: solid currentColor; border-width: 2.5px 0 0 2.5px; rotate: 45deg; translate: 0 .1em; }
+@media (hover: hover) { .film-hide:hover { background: var(--emission); border-color: var(--emission); color: var(--night); } }
+@media (max-width: 860px) { .film { --top: 60px; } .film-hide { top: 10px; } } /* above the picture where there is no room beside it */
+.film video::-webkit-media-controls-volume-control-container, .film video::-webkit-media-controls-mute-button { display: none; } /* there is no sound */
 .film video::-webkit-media-controls-panel { background-image: none; filter: invert(1); }
-.dark-field:has(.paper:last-child > .film:not([hidden])) { padding-bottom: 0; } /* no dark strip between the band and the next section */
+.dark-field:has(> .wrap > .film:last-child:not([hidden])) { padding-bottom: 0; } /* no dark strip between the band and the next section */
 .key { padding-block: 40px 56px; font-size: 1rem; color: var(--ink-soft); }
 
 /* interactive figures share one round field of view */

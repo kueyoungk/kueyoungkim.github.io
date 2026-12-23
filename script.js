@@ -11,17 +11,37 @@
     /* ---------- summary animation: shown and played only from its button ---------- */
     for (const film of $$('.film')) {
         const video = $('video', film), open = $(`[aria-controls="${film.id}"]`);
-        let seen = false;
-        open.addEventListener('click', () => {
-            film.hidden = !film.hidden; seen = false;
-            open.textContent = film.hidden ? 'Watch summary' : 'Hide summary';
-            if (film.hidden) return video.pause();
-            video.play().catch(() => {}); // its own controls are there if the browser refuses
-            const b = film.getBoundingClientRect();
-            if (b.top < bar.offsetHeight || b.bottom > innerHeight) film.scrollIntoView({ block: 'center', behavior: Stage.reduced ? 'instant' : 'smooth' });
+        const center = (el) => el.scrollIntoView({ block: 'center', behavior: Stage.reduced ? 'instant' : 'smooth' });
+        const field = film.closest('.dark-field, .bright-field'), root = document.documentElement.style;
+        let seen = false, shown = false, moves = [];
+        const sizes = () => ({ film: { height: `${film.offsetHeight}px`, marginTop: film.hidden ? '0px' : getComputedStyle(film).marginTop }, field: { paddingBottom: getComputedStyle(field).paddingBottom } });
+        // the band unrolls and rolls up, and the page below moves with it
+        const show = async (on) => {
+            shown = on; open.textContent = on ? 'Hide summary' : 'Watch summary';
+            if (on) video.preload = 'auto'; else video.pause();
+            root.overflowAnchor = 'none'; // or the browser scrolls to cancel the movement
+            const from = sizes(); // wherever it is now, even halfway
+            for (const m of moves) m.cancel();
+            film.hidden = !on; const to = sizes();
+            if (on) { // everything is at its final size for a moment, so aim the scroll now
+                const b = film.getBoundingClientRect(); seen = false;
+                if (b.top < bar.offsetHeight || b.bottom > innerHeight) center(film);
+            }
+            film.hidden = false;
+            const how = { duration: Stage.reduced ? 0 : 700, easing: 'cubic-bezier(.45, 0, .15, 1)', fill: 'both' };
+            const now = moves = [film.animate([from.film, to.film], how), field.animate([from.field, to.field], how)];
+            try { await Promise.all(now.map((m) => m.finished)); } catch { return; } // pressed again before it was done
+            film.hidden = !on; for (const m of now) m.cancel();
+            moves = []; root.overflowAnchor = '';
+            if (on) video.play().catch(() => {}); // its own controls are there if the browser refuses
+        };
+        open.addEventListener('click', () => show(!shown));
+        $('.film-hide', film).addEventListener('click', (e) => { // back to the button that opened it
+            show(false); open.focus({ preventScroll: true, focusVisible: !e.detail }); // marked only when closed by keyboard
+            if (open.getBoundingClientRect().top < bar.offsetHeight) center(open);
         });
         motion.addEventListener('click', () => { if (Stage.paused) video.pause(); });
-        // its music should not play on once the visitor has scrolled away or switched to the list
+        // it waits when the visitor scrolls away or switches to the list
         new IntersectionObserver(([e]) => {
             if (e.isIntersecting) seen = true;
             else if (seen && document.pictureInPictureElement !== video) video.pause();
@@ -114,7 +134,7 @@
     let queued = false;
     const update = () => { queued = false; nav(); lightLab(); runTrack(); };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-    const ro = new ResizeObserver(() => { plot(); update(); }); ro.observe(track); ro.observe(document.body);
+    const ro = new ResizeObserver((es) => { if (es.some((e) => e.target === track)) plot(); update(); }); ro.observe(track); ro.observe(document.body); // plotting is slow: only when the track itself changes
     plot(); update();
 
     /* ---------- entrances ---------- */
