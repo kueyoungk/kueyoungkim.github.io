@@ -8,6 +8,26 @@
     const label = () => { const s = Stage.paused ? 'Play motion' : 'Pause motion'; motion.setAttribute('aria-label', s); motion.title = s; motion.classList.toggle('is-paused', Stage.paused); };
     motion.addEventListener('click', () => { Stage.setPaused(!Stage.paused); label(); }); label();
 
+    /* ---------- publications: interactive figures or a short list ---------- */
+    {
+        const view = $('#pub-view'), views = { figures: $('#figures'), list: $('#pub-list') };
+        for (const paper of $$('article', views.figures)) {
+            const li = document.createElement('li'), text = document.createElement('div'), h = document.createElement('h3'), a = $('.links a', paper).cloneNode();
+            a.textContent = $('h4', paper).textContent; h.append(a);
+            text.append(h, $('.authors', paper).cloneNode(true), $('.venue', paper).cloneNode(true));
+            const img = new Image(132, 132); img.src = paper.dataset.mini; img.alt = '';
+            li.append(img, text); $('ol', views.list).append(li);
+        }
+        view.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return;
+            for (const o of $$('button', view)) o.setAttribute('aria-pressed', o === b);
+            for (const k in views) views[k].hidden = k !== b.dataset.view;
+            // the switch sits at the foot of the photo, so bring what it changed into view
+            const top = view.parentElement.getBoundingClientRect().top;
+            if (top > innerHeight * 0.35) scrollBy({ top: top - bar.offsetHeight - 16 });
+        });
+    }
+
     /* ---------- lab photo: the beam opens outward from the sample ---------- */
     const lab = $('#lab'), photo = $('img', lab);
     function lightLab() {
@@ -59,7 +79,7 @@
 
     /* ---------- navigation state ---------- */
     const bar = $('#bar'), links = $$('nav a', bar), sections = links.map((a) => $(a.hash));
-    const light = [$('.about'), $('.bright-field')], red = $('.contact'), dewet = $('#dewet');
+    const light = [$('.about'), $('.bright-field'), $('.pub-list')], red = $('.contact'), dewet = $('#dewet');
     const covers = (el, y) => { const b = el.getBoundingClientRect(); return b.top <= y && b.bottom > y; };
     function nav() {
         const y = 32;

@@ -91,7 +91,21 @@ h2 { font: 750 clamp(2.4rem, 5.4vw, 4.6rem)/1 var(--display); font-stretch: 125%
 .lab-dark { position: absolute; inset: 0; background: radial-gradient(circle at var(--sx) var(--sy), transparent calc(var(--on) * 100% - 12%), #040124 calc(var(--on) * 130% + 3%)); }
 .lab-text { position: absolute; inset: auto 0 0; padding-bottom: clamp(32px, 7vh, 80px); }
 .lab::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, #040124); }
-.lab-text { z-index: 1; }
+.lab-text { z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; }
+
+/* ---------- publications as a short list ---------- */
+.view { display: none; font: 600 1rem/1.2 var(--display); }
+.js .view { display: inline-flex; }
+.seg.view button { background: #04012499; }
+.seg.view button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.pub-list { background: var(--ground); padding-block: 16px clamp(36px, 4vw, 56px); }
+.pub-list li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: clamp(16px, 2.6vw, 36px); align-items: center; padding-block: 16px; border-bottom: 1px solid #150a3340; }
+.pub-list img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--ink); border: 5px solid var(--ink); border-radius: 50%; }
+.pub-list h3 { font: 650 1.3rem/1.3 var(--display); font-stretch: 106%; text-wrap: pretty; max-width: 44em; }
+.pub-list h3 a:hover { text-decoration-color: var(--emission); text-decoration-thickness: 3px; }
+.pub-list .authors { margin-top: .3em; }
+.pub-list .venue { margin-top: .1em; }
+.pub-list .key { padding-block: 20px 0; }
 
 /* ---------- papers ---------- */
 .dark-field { background: linear-gradient(#040124, var(--pump-deep)); color: var(--paper); padding-block: clamp(40px, 6vw, 80px) clamp(72px, 9vw, 140px); }
@@ -129,6 +143,10 @@ details p { padding-top: 4px; }
 .spin-buttons button:nth-child(1) { left: 50%; top: 22cqw; }
 .spin-buttons button:nth-child(2) { left: 25.8cqw; top: 64cqw; }
 .spin-buttons button:nth-child(3) { left: 74.2cqw; top: 64cqw; }
+.spin-buttons button:hover { box-shadow: 0 0 0 .9cqw #ff5a2a70; }
+/* shown beside the top spin until someone flips one */
+.cue { position: absolute; left: 68cqw; top: 22cqw; translate: 0 -50%; max-width: 7.5em; font: 600 1rem/1.25 var(--display); pointer-events: none; transition: opacity .4s; }
+.flipped .cue { opacity: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: center; margin-top: 18px; font: 600 1rem/1.2 var(--display); }
 .seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .seg button { min-height: 46px; padding: 0 18px; border: 2px solid currentColor; border-radius: 99px; background: transparent; cursor: pointer; font: inherit; transition: background-color .2s, color .2s, border-color .2s; }
@@ -172,7 +190,7 @@ details p { padding-top: 4px; }
 
 .record { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 64px); margin-top: clamp(72px, 9vw, 130px); }
 .record h3 { font: 700 1.5rem/1.2 var(--display); font-stretch: 112%; padding-bottom: 14px; border-bottom: 2px solid; }
-.record dl { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); font-size: 1rem; line-height: 1.5; }
+.record dl { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); font-size: 1rem; line-height: 1.5; }
 .record dt, .record dd { padding-block: 13px; border-bottom: 1px solid #ffffff30; }
 .record dt { font: 500 .97rem/1.55 var(--display); color: #cfc6f6; }
 .record b { font-weight: 650; }
@@ -231,6 +249,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
     .bar nav { gap: 14px; }
     .bar nav a { min-width: 24px; }
     .seg { gap: 6px; }
+    .pub-list li { grid-template-columns: 84px minmax(0, 1fr); align-items: start; }
+    .pub-list img { border-width: 4px; }
+    .pub-list h3 { font-size: 1.1rem; }
     .seg button { padding: 0 13px; font-size: .92rem; }
     .record dl { grid-template-columns: 5.6em minmax(0, 1fr); }
 }

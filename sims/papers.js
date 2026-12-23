@@ -12,7 +12,8 @@
     {
         const rig = $('#triradical'), out = $('.readout', rig), btns = $$('button', rig);
         const pos = [[0.5, 0.22], [0.258, 0.64], [0.742, 0.64]], spin = [1, 1, 1], ang = [0, 0, 0], names = ['Top', 'Left', 'Right'];
-        const packets = []; let clock = 0, w = 500;
+        const packets = [], cue = $('.cue', rig); let clock = 0, w = 500, pulse = 0, hint = 1;
+        if (matchMedia('(hover: none)').matches) cue.textContent = cue.textContent.replace('Click', 'Tap');
         const quartet = () => Math.abs(spin[0] + spin[1] + spin[2]) === 3;
 
         function say() {
@@ -39,6 +40,7 @@
             warm: 3, resize: (W) => { w = W; },
             step(dt) {
                 for (let i = 0; i < 3; i++) ang[i] += ((spin[i] > 0 ? 0 : Math.PI) - ang[i]) * Math.min(1, dt * 9);
+                pulse = (pulse + dt * 0.55) % 1; if (rig.classList.contains('flipped')) hint = Math.max(0, hint - dt * 3);
                 clock += dt;
                 if (clock > 0.62) {
                     clock = 0;
@@ -65,13 +67,17 @@
                 packets.forEach((p) => packet(ctx, p));
                 ctx.beginPath(); for (let k = 0; k < 6; k++) ctx.lineTo(c + Math.sin(k * TAU / 6) * w * 0.062, c - Math.cos(k * TAU / 6) * w * 0.062);
                 ctx.closePath(); ctx.fillStyle = '#0d0433'; ctx.fill(); ctx.lineJoin = 'round'; ctx.stroke();
+                if (hint) { // a ring spreads from the top spin until someone flips one
+                    const s = Stage.paused ? 0.4 : pulse;
+                    ctx.globalAlpha = hint * (1 - s); ctx.beginPath(); ctx.arc(pos[0][0] * w, pos[0][1] * w, r * (1 + s * 0.42), 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+                }
                 pos.forEach(([x, y], i) => {
                     ctx.beginPath(); ctx.arc(x * w, y * w, r, 0, TAU); ctx.fillStyle = '#0d0433'; ctx.fill(); ctx.stroke();
                     arrow(ctx, x * w, y * w, ang[i], r * 1.15, q ? RED633 : '#ff5573');
                 });
             }
         });
-        btns.forEach((b, i) => b.addEventListener('click', () => { spin[i] *= -1; if (Stage.paused) ang[i] = spin[i] > 0 ? 0 : Math.PI; say(); hub.touch(); }));
+        btns.forEach((b, i) => b.addEventListener('click', () => { spin[i] *= -1; rig.classList.add('flipped'); if (Stage.paused) { ang[i] = spin[i] > 0 ? 0 : Math.PI; hint = 0; } say(); hub.touch(); }));
         say();
     }
 
@@ -256,7 +262,6 @@
             if (i < 11 && f - i > 0.02) tile(i + 1, f - i);
             bar.style.setProperty('--p', `${f / (FRAMES - 1) * 100}%`);
         }
-        if (Stage.reduced) $('.gist', box).textContent = 'The oil lets go of the surface on its own.';
         const load = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { sheet.src = 'docs/assets/web/dewetting-frames.webp'; load.disconnect(); } }, { rootMargin: '1800px' });
         load.observe(box);
         sheet.onload = () => { ready = true; render(); };

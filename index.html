@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
 
     <!-- Cache-busting: bump v= on each deploy -->
-    <link rel="stylesheet" href="style.css?v=2026122323" />
+    <link rel="stylesheet" href="style.css?v=2026122329" />
 
     <script type="application/ld+json">
     {
@@ -99,14 +99,19 @@
                 <div class="lab-dark" aria-hidden="true"></div>
                 <div class="wrap lab-text">
                     <h2>Publications</h2>
+                    <div class="seg view" id="pub-view" role="group" aria-label="Show publications as">
+                        <button type="button" data-view="figures" aria-pressed="true">Interactive</button>
+                        <button type="button" data-view="list" aria-pressed="false">List</button>
+                    </div>
                 </div>
             </div>
 
+            <div id="figures">
             <div class="dark-field">
                 <div class="wrap">
                     <h3 class="place">University of Cambridge, 2025–&#8288;present</h3>
 
-                    <article class="paper">
+                    <article class="paper" data-mini="docs/assets/web/mini-triradical.svg">
                         <div class="rig" id="triradical">
                             <canvas aria-hidden="true"></canvas>
                             <div class="spin-buttons" role="group" aria-label="Flip each spin">
@@ -114,6 +119,7 @@
                                 <button type="button" aria-pressed="true" aria-label="Left spin, up"></button>
                                 <button type="button" aria-pressed="true" aria-label="Right spin, up"></button>
                             </div>
+                            <p class="cue" aria-hidden="true">Click a spin to&nbsp;flip&nbsp;it</p>
                             <p class="readout" aria-live="polite"></p>
                         </div>
                         <div class="paper-text">
@@ -136,7 +142,7 @@
                 <div class="wrap">
                     <h3 class="place">The Pennsylvania State University, 2021–&#8288;25</h3>
 
-                    <article class="paper">
+                    <article class="paper" data-mini="docs/assets/web/mini-memory.svg">
                         <div class="rig" id="memory">
                             <canvas role="img" aria-label="Simulation of oil droplets swimming in a circular well, leaving tracks colored from cyan to magenta over time."></canvas>
                             <div class="controls">
@@ -160,7 +166,7 @@
                         </div>
                     </article>
 
-                    <article class="paper flip">
+                    <article class="paper flip" data-mini="docs/assets/web/mini-chemistry.svg">
                         <div class="rig" id="chemistry">
                             <canvas role="img" aria-label="Simulation of oil droplets that repel, attract or chase each other."></canvas>
                             <div class="controls">
@@ -185,7 +191,7 @@
                     </article>
                 </div>
 
-                <article class="dewet" id="dewet">
+                <article class="dewet" id="dewet" data-mini="docs/assets/web/mini-dewetting.webp">
                     <div class="dewet-stage">
                         <div class="wrap dewet-grid">
                             <div class="dewet-film">
@@ -193,7 +199,7 @@
                                 <div class="dewet-progress" aria-hidden="true"><i></i></div>
                             </div>
                             <div class="paper-text">
-                                <p class="gist">Scroll to run the experiment. The oil lets go of the surface on its own.</p>
+                                <p class="gist">Oil droplets can let go of surfaces on their own.</p>
                                 <h4>Liquid-liquid surfactant partitioning drives dewetting of oil from hydrophobic surfaces</h4>
                                 <p class="authors"><b>K.&nbsp;Kim</b>*, W.&nbsp;Xue*, L.&nbsp;D.&nbsp;Zarzar<sup>#</sup></p>
                                 <p class="venue"><em>Journal of Colloid and Interface Science</em>, 2024</p>
@@ -208,6 +214,16 @@
                 </article>
 
                 <div class="wrap"><p class="key">* equal contribution, # corresponding author</p></div>
+            </div>
+            </div>
+
+            <!-- Short list. script.js fills it from the entries above, so edit those.
+                 data-mini on each <article> is its small still picture. -->
+            <div class="pub-list" id="pub-list" hidden>
+                <div class="wrap">
+                    <ol></ol>
+                    <p class="key">* equal contribution, # corresponding author</p>
+                </div>
             </div>
         </section>
 
@@ -242,8 +258,8 @@
                     <section>
                         <h3>Education</h3>
                         <dl>
-                            <dt>2026–</dt><dd><b>PhD Physics, University of Cambridge</b> [expected]<br />Advisor: Prof. Sir Richard Friend</dd>
-                            <dt>2025–2026</dt><dd><b>MPhil Physics, University of Cambridge</b> [expected]<br />Advisor: Prof. Sir Richard Friend</dd>
+                            <dt>2026–present</dt><dd><b>PhD Physics, University of Cambridge</b><br />Advisor: Prof. Sir Richard Friend</dd>
+                            <dt>2025–2026</dt><dd><b>MPhil Physics, University of Cambridge</b><br />Advisor: Prof. Sir Richard Friend</dd>
                             <dt>2021–2025</dt><dd><b>B.S. Chemistry, Penn State</b>, GPA 4.0/4.0<br />Advisor: Prof. Lauren Zarzar<br />Thesis: <i>Non-equilibrium dynamics of oil-in-water emulsions arising from mass transport phenomena</i></dd>
                         </dl>
                     </section>
@@ -296,10 +312,10 @@
     </main>
 
     <!-- Cache-busting: bump v= on each deploy -->
-    <script src="sims/stage.js?v=2026122323" defer></script>
-    <script src="sims/hero.js?v=2026122323" defer></script>
-    <script src="sims/papers.js?v=2026122323" defer></script>
-    <script src="sims/labs.js?v=2026122323" defer></script>
-    <script src="script.js?v=2026122323" defer></script>
+    <script src="sims/stage.js?v=2026122329" defer></script>
+    <script src="sims/hero.js?v=2026122329" defer></script>
+    <script src="sims/papers.js?v=2026122329" defer></script>
+    <script src="sims/labs.js?v=2026122329" defer></script>
+    <script src="script.js?v=2026122329" defer></script>
 </body>
 </html>
