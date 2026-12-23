@@ -135,8 +135,16 @@ details p { padding-top: 4px; }
 .links button { font: 600 1rem/1 var(--display); padding: 13px 20px; border: 2px solid currentColor; border-radius: 99px; background: none; color: inherit; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
 @media (hover: hover) { .links button:hover { background: var(--emission); border-color: var(--emission); color: var(--night); } }
 @media (max-width: 560px) { .links a { padding-inline: 16px; } .links button { padding-inline: 14px; } } /* side by side on a small phone */
-.film { grid-column: 1 / -1; justify-self: center; width: min(100%, 640px, 80svh); scroll-margin-top: var(--bar); }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #f5f7fb; }
+/* a full-width band in the video's own background color, so the picture has no edges */
+.film { --film: #f5f7fb; --side: min(100cqw, 640px, 70svh); --top: clamp(20px, 3vw, 44px); position: relative; grid-column: 1 / -1; container-type: inline-size; padding-block: var(--top) clamp(12px, 1.5vw, 20px); background: var(--film); box-shadow: 0 0 0 100vmax var(--film); clip-path: inset(0 -100vmax); scroll-margin-top: var(--bar); }
+/* the player is a strip taller than the picture, so its controls sit below it instead of over it */
+.film video { display: block; width: var(--side); height: calc(var(--side) + 64px); margin-inline: auto; object-fit: contain; object-position: top; background: var(--film); }
+.film video:fullscreen { object-position: center; }
+/* waves that leave the picture fade out instead of being cut off at an invisible edge */
+.film::before, .film::after { content: ""; position: absolute; z-index: 1; top: var(--top); left: calc(50% - var(--side) / 2); width: calc(var(--side) * .07); height: var(--side); background: linear-gradient(90deg, var(--film), transparent); pointer-events: none; }
+.film::after { left: auto; right: calc(50% - var(--side) / 2); scale: -1 1; }
+.film video::-webkit-media-controls-panel { background-image: none; filter: invert(1); }
+.dark-field:has(.paper:last-child > .film:not([hidden])) { padding-bottom: 0; } /* no dark strip between the band and the next section */
 .key { padding-block: 40px 56px; font-size: 1rem; color: var(--ink-soft); }
 
 /* interactive figures share one round field of view */
